@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Locations</h1>
+
+<div class="card">
+    <h2>Add Location</h2>
+
+    <form method="post" action="/locations" class="form-grid">
+        <div>
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Irvine" required>
+        </div>
+
+        <div>
+            <label>Latitude</label>
+            <input type="number" step="any" name="latitude" placeholder="33.6846" required>
+        </div>
+
+        <div>
+            <label>Longitude</label>
+            <input type="number" step="any" name="longitude" placeholder="-117.8265" required>
+        </div>
+
+        <div>
+            <label>Radius (miles)</label>
+            <input type="number" step="any" name="radius_miles" value="30" required>
+        </div>
+
+        <div class="full-width">
+            <button type="submit">Save Location</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Saved Locations</h2>
+
+    {% if locations %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Radius</th>
+                    <th>Active</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for location in locations %}
+                <tr>
+                    <td>{{ location.id }}</td>
+                    <td>{{ location.name }}</td>
+                    <td>{{ location.latitude }}</td>
+                    <td>{{ location.longitude }}</td>
+                    <td>{{ location.radius_miles }}</td>
+                    <td>{{ location.is_active }}</td>
+                    <td>{{ location.created_at }}</td>
+                    <td>
+                        <form method="post" action="/locations/{{ location.id }}/toggle">
+                            <button type="submit">
+                                {% if location.is_active %}
+                                    Deactivate
+                                {% else %}
+                                    Activate
+                                {% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No locations saved yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

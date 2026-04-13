@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Keywords</h1>
+
+<div class="card">
+    <h2>Add Keyword</h2>
+
+    <form method="post" action="/keywords" class="form-grid">
+        <div class="full-width">
+            <label>Keyword or phrase</label>
+            <input type="text" name="phrase" placeholder="handyman" required>
+        </div>
+
+        <div class="full-width">
+            <button type="submit">Save Keyword</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Saved Keywords</h2>
+
+    {% if keywords %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Phrase</th>
+                    <th>Active</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for keyword in keywords %}
+                <tr>
+                    <td>{{ keyword.id }}</td>
+                    <td>{{ keyword.phrase }}</td>
+                    <td>{{ keyword.is_active }}</td>
+                    <td>{{ keyword.created_at }}</td>
+                    <td>
+                        <form method="post" action="/keywords/{{ keyword.id }}/toggle">
+                            <button type="submit">
+                                {% if keyword.is_active %}
+                                    Deactivate
+                                {% else %}
+                                    Activate
+                                {% endif %}
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No keywords saved yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

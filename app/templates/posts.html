@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Posts</h1>
+
+<div class="card">
+    <h2>Saved Leads</h2>
+
+    {% if posts %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Location</th>
+                    <th>Keyword</th>
+                    <th>Title</th>
+                    <th>Source</th>
+                    <th>Link</th>
+                    <th>Seen</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td>{{ post.id }}</td>
+                    <td>{{ post.location_name }}</td>
+                    <td>{{ post.keyword }}</td>
+                    <td>{{ post.title }}</td>
+                    <td>{{ post.source }}</td>
+                    <td>
+                        {% if post.url %}
+                            <a href="{{ post.url }}" target="_blank">Open</a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ post.first_seen_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No posts found yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

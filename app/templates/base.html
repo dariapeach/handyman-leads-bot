@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handyman Leads App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-title">Handyman Leads App</div>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="/locations">Locations</a>
+            <a href="/keywords">Keywords</a>
+            <a href="/system">System</a>
+            <a href="/posts">Posts</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

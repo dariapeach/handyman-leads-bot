@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>System</h1>
+
+<div class="card">
+    <h2>Monitoring Status</h2>
+    <p><strong>Enabled:</strong> {{ state.monitor_enabled }}</p>
+    <p><strong>Poll seconds:</strong> {{ state.poll_seconds }}</p>
+    <p><strong>Last run:</strong> {{ state.last_run_at or "Never" }}</p>
+    <p><strong>Last error:</strong> {{ state.last_error or "None" }}</p>
+</div>
+
+<div class="card">
+    <h2>Controls</h2>
+
+    <div class="button-row">
+        <form method="post" action="/system/start">
+            <button type="submit">Start Monitoring</button>
+        </form>
+
+        <form method="post" action="/system/stop">
+            <button type="submit">Stop Monitoring</button>
+        </form>
+
+        <form method="post" action="/system/test-telegram">
+            <button type="submit">Send Test Telegram</button>
+        </form>
+
+        <form method="post" action="/system/run-once">
+            <button type="submit">Run One Scan Now</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Update Poll Interval</h2>
+
+    <form method="post" action="/system/poll-seconds" class="form-grid">
+        <div>
+            <label>Poll every N seconds</label>
+            <input type="number" name="poll_seconds" min="30" value="{{ state.poll_seconds }}" required>
+        </div>
+
+        <div class="full-width">
+            <button type="submit">Save Poll Interval</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

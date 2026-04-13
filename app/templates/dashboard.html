@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="card">
+    <h2>System Status</h2>
+    <p><strong>Monitoring enabled:</strong> {{ state.monitor_enabled }}</p>
+    <p><strong>Poll seconds:</strong> {{ state.poll_seconds }}</p>
+    <p><strong>Last run:</strong> {{ state.last_run_at or "Never" }}</p>
+    <p><strong>Last error:</strong> {{ state.last_error or "None" }}</p>
+</div>
+{% endblock %}
